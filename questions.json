@@ -19,13 +19,13 @@
       "items": [
         {
           "type": "instruction",
-          "text": "Quand cela possible, formulez les requêtes suivantes de trois manières différentes."
+          "text": "Quand cela est possible, formulez les requêtes suivantes de trois manières différentes."
         },
         {
           "type": "question",
           "id": "q1",
           "num": "1",
-          "statement": "Donnez, pour l'étudiant Stéphane Rocchi, les moyennes de test obtenues par ordre décroissant avec le code du module associé.",
+          "statement": "Donnez, pour l'étudiant Stéphane Rocchi, les moyennes de test obtenues avec le code du module associé, par ordre décroissant des moyennes, puis par code de module.",
           "expectedCols": 2,
           "expectedRows": 9,
           "expectedLabel": "2 attributs, 9 tuples",
@@ -148,7 +148,7 @@
           "type": "question",
           "id": "q6",
           "num": "6",
-          "statement": "Combien y-a-t-il de professeurs ?",
+          "statement": "Combien y a-t-il de professeurs ?",
           "expectedCols": 1,
           "expectedRows": 1,
           "expectedLabel": "1 attribut, 1 tuple (17)",
@@ -248,7 +248,7 @@
           "type": "question",
           "id": "q11",
           "num": "11",
-          "statement": "Quels sont les libellés des modules dont le coefficient de test est le plus faible ? Proposer deux formulations différentes de cette requête.",
+          "statement": "Quels sont les libellés des modules dont le coefficient de test est le plus faible ? Proposez deux formulations différentes de cette requête.",
           "expectedCols": 1,
           "expectedRows": 1,
           "expectedLabel": "1 attribut, 1 tuple (ETUDE DE CAS 1)",
@@ -311,7 +311,7 @@
           "type": "question",
           "id": "q14",
           "num": "14",
-          "statement": "Quels sont les numéros et noms des étudiants qui ont obtenu, tous modules confondus, la meilleure note de test ? Proposer deux formulations différentes de cette requête.",
+          "statement": "Quels sont les numéros et noms des étudiants qui ont obtenu, tous modules confondus, la meilleure note de test ? Proposez deux formulations différentes de cette requête.",
           "expectedCols": 2,
           "expectedRows": 2,
           "expectedLabel": "2 attributs, 2 tuples",
@@ -339,7 +339,7 @@
           "type": "question",
           "id": "q15",
           "num": "15",
-          "statement": "Donnez les villes de résidence des étudiants et des professeurs.",
+          "statement": "Donnez les villes de résidence (connues) des étudiants et des professeurs.",
           "expectedCols": 1,
           "expectedRows": 6,
           "expectedLabel": "1 attribut, 6 tuples",
