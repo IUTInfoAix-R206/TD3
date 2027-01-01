@@ -240,11 +240,22 @@ export function oraAsNum(v) {
   }
 }
 
-export function hourOnly(v) {
-  const dt = asDate(v);
-  if (dt === null || dt[1] === 0) return v;
-  const [y, m, d] = parts(dt), [nowY, nowM] = parts(now());
-  return y === nowY && m === nowM && d === 1 ? v.slice(11, v.endsWith(":00") ? 16 : 19) : v;
+// Réduit une date Oracle ancrée au 1er du mois courant (ex. TO_DATE('14:30', 'HH24:MI'))
+// à sa seule heure ('HH:MM' si les secondes sont nulles, 'HH:MM:SS' sinon).
+export function hourOnly(value) {
+  const dt = asDate(value);
+  if (dt === null) return value;
+
+  const [year, month, day, hours, minutes, seconds] = parts(dt);
+  const isMidnight = hours === 0 && minutes === 0 && seconds === 0;
+  if (isMidnight) return value;
+
+  const [currentYear, currentMonth] = parts(now());
+  const isFirstOfCurrentMonth = year === currentYear && month === currentMonth && day === 1;
+  if (!isFirstOfCurrentMonth) return value;
+
+  const hhmm = `${pad0(hours, 2)}:${pad0(minutes, 2)}`;
+  return seconds === 0 ? hhmm : `${hhmm}:${pad0(seconds, 2)}`;
 }
 
 export function oraExtract(field, v) {
