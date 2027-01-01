@@ -145,8 +145,8 @@ export function exportFilename(tdId, name, ext = "sql") {
   return slug ? `${tdId}-reponses-${slug}.${ext}` : `${tdId}-reponses.${ext}`;
 }
 
-export function downloadText(filename, text) {
-  const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+export function downloadText(filename, text, mime = "text/plain;charset=utf-8") {
+  const blob = new Blob([text], { type: mime });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
